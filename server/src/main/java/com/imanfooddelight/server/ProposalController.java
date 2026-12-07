@@ -72,7 +72,7 @@ public class ProposalController {
 
         try {
             String response = restClient.post()
-                    .uri("/forms/{id}/submission", formspreeFormId)
+                    .uri("/f/{id}", formspreeFormId)
                     .header("Accept", "application/json")
                     .header("Content-Type", "application/json")
                     .body(payload)
