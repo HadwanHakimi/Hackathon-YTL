@@ -6,12 +6,8 @@ services:
     name: iman-food-delight
     runtime: docker
     plan: free
-    dockerfilePath: ./server/Dockerfile
-    dockerContext: .
     healthCheckPath: /
     envVars:
-      - key: JAVA_VERSION
-        value: "27"
       # Add FORMSPREE_FORM_ID here (Render dashboard > Environment) once created at https://formspree.io
       - key: FORMSPREE_FORM_ID
         sync: false
