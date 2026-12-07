@@ -1,5 +1,5 @@
 # Build stage: compile the Spring Boot server with Maven on JDK 27
-FROM maven:3.9-eclipse-temurin-27 AS build
+FROM maven:3.10-eclipse-temurin-27 AS build
 WORKDIR /app
 COPY server/pom.xml server/pom.xml
 # Cache dependencies between builds
