@@ -6,7 +6,8 @@ COPY server/pom.xml server/pom.xml
 RUN mvn -f server/pom.xml -B dependency:go-offline || true
 COPY server/src server/src
 COPY index.html styles.css script.js ./
-COPY assets ./assets
+# images folder may not exist yet; missing files are skipped
+COPY assets* ./assets/
 RUN mvn -f server/pom.xml -B -DskipTests package
 
 # Run stage: slim runtime image
