@@ -245,7 +245,7 @@ img {
   flex-shrink: 0;
   border-radius: 50%;
   object-fit: cover;
-  background: var(--color-pastel-green-bg);
+  background: var(--color-card-bg);
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -277,6 +277,12 @@ img {
    ============================================ */
 .section-achievements {
   background: var(--color-pastel-green-bg);
+}
+
+.subsection-title {
+  color: var(--color-logo-darkgreen);
+  font-size: 1.3rem;
+  margin: 2.5rem 0 1rem;
 }
 
 .media-card {
@@ -480,6 +486,62 @@ img {
 
 .slides .swiper-slide {
   flex: 0 0 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  aspect-ratio: 16 / 10;
+  display: block;
+}
+
+/* Text overlays the image with a fade-to-black gradient from the right */
+.slide-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 1.5rem 2rem;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0) 35%, rgba(0, 0, 0, 0.75) 62%, #000000 100%);
+}
+
+.slide-caption h3 {
+  margin: 0 0 0 42%;
+  font-size: 1.9rem;
+  color: var(--color-logo-green);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.slide-caption p {
+  margin: 0 0 0 42%;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+  max-width: 52%;
+}
+
+@media (max-width: 768px) {
+  .slide-img {
+    aspect-ratio: 16 / 9;
+  }
+
+  .slide-caption {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.8) 60%, #000000 100%);
+    justify-content: flex-end;
+    padding: 1.25rem;
+  }
+
+  .slide-caption h3,
+  .slide-caption p {
+    margin-left: 0;
+    max-width: 100%;
+  }
 }
 
 .carousel-btn {
